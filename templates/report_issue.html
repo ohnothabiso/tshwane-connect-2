@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-8">
+    <!-- Stepper (Static Visual) -->
+    <div class="flex justify-center items-center mb-12 max-w-2xl mx-auto">
+        <div class="flex flex-col items-center">
+            <div class="w-8 h-8 rounded-full bg-[#8B7300] text-white flex items-center justify-center font-bold text-sm mb-2 shadow-sm">1</div>
+            <span class="text-xs font-bold text-[#8B7300] tracking-widest uppercase">Category</span>
+        </div>
+        <div class="flex-grow h-px bg-gray-200 mx-4 mt-[-1rem]"></div>
+        <div class="flex flex-col items-center">
+            <div class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center font-bold text-sm mb-2">2</div>
+            <span class="text-xs font-bold text-gray-500 tracking-widest uppercase">Location</span>
+        </div>
+        <div class="flex-grow h-px bg-gray-200 mx-4 mt-[-1rem]"></div>
+        <div class="flex flex-col items-center">
+            <div class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center font-bold text-sm mb-2">3</div>
+            <span class="text-xs font-bold text-gray-500 tracking-widest uppercase">Details</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="mb-10 text-center sm:text-left">
+        <h1 class="text-5xl font-extrabold text-deep-slate mb-4 tracking-tight">Report a <span class="text-[#8B7300] italic font-serif">Service Issue</span></h1>
+        <p class="text-gray-600 text-lg max-w-2xl">Help us keep the Capital City running smoothly. Select a category and provide details for our maintenance teams.</p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="flex flex-col lg:flex-row gap-8">
+        {% csrf_token %}
+        
+        <!-- Left Column -->
+        <div class="flex flex-col gap-8 w-full lg:w-1/2">
+            
+            <!-- Category Section -->
+            <div class="bg-light-bg rounded-3xl p-8 shadow-sm relative overflow-hidden">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-7 h-7 rounded-full bg-radiant-yellow flex items-center justify-center font-bold text-sm text-deep-slate border border-yellow-400">1</div>
+                    <h2 class="text-xl font-bold text-deep-slate">Select Category</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Water -->
+                    <div class="relative">
+                        <input type="radio" name="category" value="Water" id="cat_water" class="peer hidden" required>
+                        <label for="cat_water" class="flex flex-col items-center justify-center bg-gray-200 border border-transparent rounded-2xl p-5 cursor-pointer hover:bg-gray-300 transition h-28 text-gray-700">
+                            <svg class="w-8 h-8 mb-2 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                            <span class="text-xs uppercase font-bold tracking-wide">Water</span>
+                        </label>
+                    </div>
+                    <!-- Electricity -->
+                    <div class="relative">
+                        <input type="radio" name="category" value="Electricity" id="cat_elec" class="peer hidden" required>
+                        <label for="cat_elec" class="flex flex-col items-center justify-center bg-gray-200 border border-transparent rounded-2xl p-5 cursor-pointer hover:bg-gray-300 transition h-28 text-gray-700">
+                            <svg class="w-8 h-8 mb-2 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            <span class="text-xs uppercase font-bold tracking-wide">Electricity</span>
+                        </label>
+                    </div>
+                    <!-- Road -->
+                    <div class="relative">
+                        <input type="radio" name="category" value="Road" id="cat_road" class="peer hidden" required>
+                        <label for="cat_road" class="flex flex-col items-center justify-center bg-gray-200 border border-transparent rounded-2xl p-5 cursor-pointer hover:bg-gray-300 transition h-28 text-gray-700">
+                            <svg class="w-8 h-8 mb-2 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1v22m-7-5l7 5 7-5m-7-14L5 6m7-5l7 5"></path></svg>
+                            <span class="text-xs uppercase font-bold tracking-wide">Road</span>
+                        </label>
+                    </div>
+                    <!-- Waste -->
+                    <div class="relative">
+                        <input type="radio" name="category" value="Waste" id="cat_waste" class="peer hidden" required>
+                        <label for="cat_waste" class="flex flex-col items-center justify-center bg-gray-200 border border-transparent rounded-2xl p-5 cursor-pointer hover:bg-gray-300 transition h-28 text-gray-700">
+                            <svg class="w-8 h-8 mb-2 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            <span class="text-xs uppercase font-bold tracking-wide">Waste</span>
+                        </label>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 italic mt-5">Select the type of infrastructure issue you've encountered.</p>
+            </div>
+
+            <!-- Location Section -->
+            <div class="bg-light-bg rounded-3xl p-8 shadow-sm relative overflow-hidden">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-7 h-7 rounded-full bg-radiant-yellow flex items-center justify-center font-bold text-sm text-deep-slate border border-yellow-400">2</div>
+                    <h2 class="text-xl font-bold text-deep-slate">Issue Location</h2>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-deep-slate mb-2">Street Address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                        <input type="text" name="street_address" class="w-full bg-gray-200 border-none rounded-xl py-4 pl-12 pr-4 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-radiant-yellow" placeholder="Enter address or landmark..." required>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide font-bold text-gray-500 mt-2 ml-1">Example: 234 Madiba St, Pretoria Central</p>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-bold text-deep-slate mb-2">Suburb</label>
+                    <input type="text" name="suburb" class="w-full bg-gray-200 border-none rounded-xl py-4 px-4 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-radiant-yellow" placeholder="e.g. Pretoria Central" required>
+                </div>
+                
+                <button type="button" class="text-sm font-bold text-[#8B7300] flex items-center hover:underline">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Use My Current Location
+                </button>
+            </div>
+            
+        </div>
+
+        <!-- Right Column -->
+        <div class="flex flex-col gap-6 w-full lg:w-1/2 bg-light-bg rounded-3xl p-8 shadow-sm">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-7 h-7 rounded-full bg-radiant-yellow flex items-center justify-center font-bold text-sm text-deep-slate border border-yellow-400">3</div>
+                <h2 class="text-xl font-bold text-deep-slate">Report Details</h2>
+            </div>
+            
+            <div class="flex-grow">
+                <div class="flex justify-between mb-2">
+                    <label class="block text-sm font-bold text-deep-slate">Describe the Issue</label>
+                    <span class="text-xs text-gray-400 font-bold">0 / 500</span>
+                </div>
+                <textarea name="description" rows="5" class="w-full bg-white border-none rounded-xl p-5 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-radiant-yellow resize-none shadow-sm" placeholder="Provide details like the size of a pothole or how long water has been leaking..." required></textarea>
+                <p class="text-[10px] uppercase tracking-wide font-bold text-gray-400 mt-2">Be as specific as possible to help our crews find and fix the issue faster.</p>
+            </div>
+
+            <div class="mt-4">
+                <label class="block text-sm font-bold text-deep-slate mb-3">Add a Photo <span class="font-normal text-gray-400">(Optional)</span></label>
+                <label for="id_image" class="block w-full border-2 border-dashed border-gray-300 rounded-3xl p-8 text-center cursor-pointer hover:bg-gray-50 transition bg-white shadow-sm">
+                    <div class="w-14 h-14 bg-[#FFEFB3] text-[#8B7300] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <p class="font-bold text-sm text-deep-slate">Upload Proof</p>
+                    <p class="text-[10px] text-gray-400 font-bold tracking-widest uppercase mt-2">Max 5MB • JPG, PNG</p>
+                    <input type="file" name="image" id="id_image" class="hidden" accept="image/*">
+                </label>
+            </div>
+            
+            <div class="bg-[#E6F4EA] rounded-2xl p-5 flex items-start mt-4 border border-green-200">
+                <div class="w-2.5 h-2.5 bg-green-600 rounded-full mt-1 mr-3 flex-shrink-0"></div>
+                <p class="text-xs text-green-800 leading-relaxed font-medium">Our <span class="font-bold">Road Maintenance team</span> is currently active in this ward. Reports are being handled within 24 hours.</p>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-4">
+                <button type="submit" class="w-full bg-[#6A5A00] hover:bg-[#4d4100] text-white py-4 rounded-full font-bold text-lg shadow-lg flex items-center justify-center transition transform hover:-translate-y-1">
+                    Submit Report
+                    <svg class="w-5 h-5 ml-2" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                </button>
+                <a href="{% url 'home' %}" class="w-full text-center py-3 text-sm font-bold text-deep-slate hover:text-gray-500 transition flex items-center justify-center">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    Cancel and Exit
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.querySelectorAll('input[name="category"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const val = this.value;
+            const notif = document.querySelector('.bg-\\[\\#E6F4EA\\] p');
+            if(notif) {
+                if(val === 'Road') notif.innerHTML = 'Our <span class="font-bold">Road Maintenance team</span> is currently active in this ward. Reports are being handled within 24 hours.';
+                else if(val === 'Water') notif.innerHTML = 'Our <span class="font-bold">Water team</span> is actively resolving faults in the central zone.';
+                else if(val === 'Electricity') notif.innerHTML = 'Our <span class="font-bold">Electrical team</span> is managing high load volumes. Please expect delays.';
+                else notif.innerHTML = '<span class="font-bold">Waste services</span> are operating normally on the standard collection schedule.';
+            }
+        });
+    });
+</script>
+{% endblock %}

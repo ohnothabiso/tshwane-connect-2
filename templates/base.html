@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tshwane Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'radiant-yellow': '#FFCD00',
+                        'deep-slate': '#333139',
+                        'light-bg': '#F9F9F9',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'cards': '12px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom radio button styles for cards */
+        input[type="radio"]:checked + label {
+            background-color: #FFCD00 !important;
+            border-color: #FFCD00 !important;
+            color: #333139 !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-deep-slate font-sans antialiased min-h-screen flex flex-col">
+    <nav class="bg-white text-deep-slate p-4 shadow-sm border-b border-gray-100">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="{% url 'home' %}" class="text-deep-slate text-2xl font-extrabold tracking-tight">Tshwane<span class="font-medium">Connect</span></a>
+            <div class="space-x-8 font-semibold text-gray-600 flex items-center">
+                <a href="{% url 'home' %}" class="hover:text-radiant-yellow transition">Home</a>
+                <a href="{% url 'noticeboard' %}" class="hover:text-radiant-yellow transition">Noticeboard</a>
+                <a href="{% url 'report_issue' %}" class="hover:text-radiant-yellow transition {% if request.resolver_match.url_name == 'report_issue' %}text-radiant-yellow border-b-2 border-radiant-yellow pb-1{% endif %}">Reports</a>
+                <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center border border-gray-200">
+                    <svg class="w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="flex-grow container mx-auto p-4 py-8">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="p-4 mb-4 text-sm text-white bg-green-500 rounded-cards" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="bg-gray-50 border-t border-gray-100 py-12 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between gap-8 mb-8">
+                <div class="md:w-1/3">
+                    <h2 class="text-deep-slate text-xl font-extrabold tracking-tight mb-3">Tshwane<span class="font-medium">Connect</span></h2>
+                    <p class="text-xs text-gray-500 leading-relaxed max-w-xs">Empowering citizens through digital connection. Together we build a better capital.</p>
+                </div>
+                <div class="flex flex-wrap gap-12 md:w-2/3 md:justify-end">
+                    <div>
+                        <h3 class="font-bold text-deep-slate text-sm mb-4">Quick Links</h3>
+                        <div class="flex flex-col space-y-3 text-xs text-gray-500 font-medium">
+                            <a href="#" class="hover:text-deep-slate transition">Contact Us</a>
+                            <a href="#" class="hover:text-deep-slate transition">Privacy Policy</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-deep-slate text-sm mb-4">Resources</h3>
+                        <div class="flex flex-col space-y-3 text-xs text-gray-500 font-medium">
+                            <a href="#" class="hover:text-deep-slate transition">City of Tshwane</a>
+                            <a href="#" class="hover:text-deep-slate transition">E-Tshwane</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-deep-slate text-sm mb-4">Support</h3>
+                        <div class="flex flex-col space-y-3 text-xs font-medium">
+                            <a href="{% url 'report_issue' %}" class="text-[#8B7300] hover:underline underline-offset-4 decoration-2">Report a Fault</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-200 text-xs font-medium text-gray-400">
+                <p>&copy; 2026 Tshwane Connect. Built for the community.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
